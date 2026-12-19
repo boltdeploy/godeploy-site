@@ -115,7 +115,7 @@
 <body>
 
 <!-- HOLIDAY BANNER -->
-<div class="promo" style="background:linear-gradient(90deg,#166534,#15803d);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px">
+<div class="promo" id="promo" style="background:linear-gradient(90deg,#166534,#15803d);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px">
   🎄 Christmas offer — 25% off the one-time license · <span style="text-decoration:line-through;opacity:.7">$119</span> <b>$89</b> with code <b style="background:#fff;color:#166534;padding:1px 7px;border-radius:5px;letter-spacing:.3px">XMAS25</b> · ends Jan 1 · <a href="#pricing" style="color:#fff;text-decoration:underline">Get it →</a>
 </div>
 
@@ -211,8 +211,8 @@
       <div class="price feature">
         <div class="tag">MOST POPULAR</div>
         <h3>One-time license</h3>
-        <div class="amt"><span style="text-decoration:line-through;color:var(--muted);font-weight:600;font-size:.62em">$119</span> $89<small> holiday</small></div>
-        <div class="who">Pay once, use forever · one server · code <b>XMAS25</b></div>
+        <div class="amt" id="buyAmt"><span style="text-decoration:line-through;color:var(--muted);font-weight:600;font-size:.62em">$119</span> $89<small> holiday</small></div>
+        <div class="who" id="buyWho">Pay once, use forever · one server · code <b>XMAS25</b></div>
         <ul>
           <li>Perpetual license, unlimited endpoints</li>
           <li>1 year of updates &amp; support included</li>
@@ -269,5 +269,16 @@
   </div>
 </footer>
 
+<!-- Christmas offer auto-expiry: reverts banner + price to full after the deadline -->
+<script>
+(function(){
+  var deadline = new Date('2027-01-02T07:59:00Z'); // 2027-01-01 23:59 PST
+  if (new Date() > deadline) {
+    var p = document.getElementById('promo'); if (p) p.style.display = 'none';
+    var a = document.getElementById('buyAmt'); if (a) a.innerHTML = '$119<small> one-time</small>';
+    var w = document.getElementById('buyWho'); if (w) w.textContent = 'Pay once, use forever \u00b7 one server';
+  }
+})();
+</script>
 </body>
 </html>
